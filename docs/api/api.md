@@ -316,3 +316,34 @@
 - **说明**：多条件分页查询，仅返回未删除用户，不含 password。支持账号/昵称模糊、手机号、状态、部门过滤。
 - **入参**：`UserDTO`（current、size 分页 + 过滤字段）
 - **返回**：`ResultEntity<IPage<UserVO>>`
+
+---
+
+## 健康检查模块 `/health`（x-merchant 服务）
+
+### 1. 测试数据库连接
+
+- **接口**：`GET /health/db`
+- **说明**：从连接池取一条连接，先 `isValid(2s)` 再真正执行一次 `SELECT 1`（池中可能存在已被服务端断开的死连接，只取连接不代表可用）。
+- **入参**：无
+- **返回**：`ResultEntity<Map<String, Object>>`，`data` 字段如下；连接失败时 `code=500` 且 `message` 带异常原因，详情看服务日志
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| connected | Boolean | 是否连通 |
+| database | String | 数据库产品名，如 MySQL |
+| version | String | 数据库版本 |
+| url | String | 实际连接的 JDBC URL |
+| costMs | Long | 本次校验耗时（毫秒） |
+
+### 2. 上传文件到 Supabase Storage
+
+- **接口**：`POST /genAI/api/upload`
+- **说明**：上传到 `supabase.bucket` 指定 bucket 的 `products/` 目录，文件名加 UUID 前缀防重名；返回 bucket 公开访问 URL。
+- **入参**：multipart/form-data
+
+| 参数 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| file | File | 是 | 待上传文件，空文件直接返回 400 |
+
+- **返回**：`{"url": "https://<project-ref>.supabase.co/storage/v1/object/public/<bucket>/products/<uuid>_<filename>"}`；失败返回 `{"error": "上传失败: 原因"}`（HTTP 500）

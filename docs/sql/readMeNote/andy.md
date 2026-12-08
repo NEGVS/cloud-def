@@ -1,3 +1,42 @@
+我已经有的配置，你可以直接使用
+1-mysql 数据库
+url: jdbc:mysql://101.35.226.226:3306/andy_nacos?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+username: root
+password: A5%Bd$#a7.Q
+
+2-向量数据库，Milvus
+本地 ，默认端口
+uri: http://localhost:19530 # Milvus URI（新 V2 使用 URI）
+token: root:Milvus  # 默认 token，生产环境替换
+host: localhost
+port: 19530   # Docker 默认端口
+
+3-es，
+本地 ，默认端口
+username: elastic
+password: "ASDks#d12"
+host: localhost
+port: 9200
+4-Kafka
+本地 ，默认端口
+@Value("${spring.kafka.bootstrap-servers:localhost:9092}")
+private String bootstrapServers;
+
+    @Value("${spring.kafka.consumer.group-id:recruitment-consumer-group}")
+    private String consumerGroupId;
+
+5-redis
+本地 ，默认端口
+6-大模型
+ali:
+api-key: ${DASHSCOPE_API_KEY}
+chat_model_name: qwen-plus
+embedding_model_name: text-embedding-v4
+rerank_model_name: qwen3-rerank
+baseUrl: https://dashscope.aliyuncs.com/compatible-mode/v1
+
+
+---------
 RecruitmentAgentController的chat方法
 主要使用了哪些技术栈？实现了什么功能？
 

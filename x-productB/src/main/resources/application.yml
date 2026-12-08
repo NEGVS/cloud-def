@@ -224,7 +224,7 @@ llm:
   api:
     url: https://api.deepseek.com/v1/chat/completions
 
-# ============Elasticsearch混合检索配置（含总开关）============
+# =======es=====Elasticsearch混合检索配置（含总开关）============
 elasticsearch:
   enabled: true  # 总开关：false 时不创建 ElasticsearchClient，简历 Repository 不注册
   username: elastic
